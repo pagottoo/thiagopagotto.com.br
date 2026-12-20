@@ -1,0 +1,49 @@
+# One entry per card on the home page. color: blue | amber | green
+- name: Skopos
+  kicker: Talos Linux · Web console
+  text: "A web console for Talos Linux: the whole fleet in one place, with versions, health, services, logs and etcd."
+  tag: Go
+  color: blue
+  url: https://github.com/pagottoo/skopos
+- name: mlops-platform
+  kicker: MLOps · End to end
+  text: "End-to-end MLOps on Kubernetes: MLflow registry, FastAPI serving, drift monitoring and automatic retraining via Argo CD."
+  tag: Python
+  color: green
+  url: https://github.com/pagottoo/mle-fiap-fase5-passos-magicos
+- name: adsb-flight-api
+  kicker: ADS-B · Home Assistant
+  text: Answers "which plane is overhead right now" from local ADS-B data, wired into Home Assistant for voice.
+  tag: Go
+  color: amber
+  url: https://github.com/pagottoo/adsb-flight-api
+- name: amazon-best-sellers
+  kicker: Data API · Dashboard
+  text: FastAPI service that collects Amazon's best-selling books, with a Streamlit analytics dashboard, deployed on Kubernetes.
+  tag: Python
+  color: green
+  url: https://github.com/pagottoo/mle-fiap-fase1-sub
+- name: stock-prediction
+  kicker: Machine learning · API
+  text: Stock price forecasting with Keras and TensorFlow, served through FastAPI and Docker.
+  tag: Python
+  color: green
+  url: https://github.com/pagottoo/mle-fiap-fase4-stock-prediction
+- name: diabetes-prediction
+  kicker: Machine learning · Pipeline
+  text: ML pipeline with XGBoost, a Postgres data lake and a Streamlit app to import, train and explore.
+  tag: Python
+  color: green
+  url: https://github.com/pagottoo/mle-fiap-fase3-diabetes-prediction
+- name: cloudflare-dns-updater
+  kicker: Cloudflare · DDNS
+  text: Small Go tool that keeps Cloudflare DNS records pointed at a changing IP, like a DDNS client.
+  tag: Go
+  color: blue
+  url: https://github.com/pagottoo/cloudflare-dns-updater
+- name: pgdump-k8s-cronjob
+  kicker: Kubernetes · Backup
+  text: Kubernetes CronJob that runs pg_dump and uploads the backup to AWS S3.
+  tag: Shell
+  color: amber
+  url: https://github.com/pagottoo/pgdump-k8s-cronjob

@@ -1,0 +1,6 @@
+{{ define "main" }}
+<section>
+  <h1 class="page">{{ .Title }}</h1>
+  {{ partial "posts.html" .RegularPages.ByDate.Reverse }}
+</section>
+{{ end }}

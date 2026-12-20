@@ -1,0 +1,13 @@
+baseURL = "https://thiagopagotto.com.br/"
+locale = "en"
+title = "Thiago Pagotto"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+role = "Kubernetes Specialist · SRE Leader"
+tagline = "I help companies through their cloud native and Kubernetes journey."
+description = "Thiago Pagotto — Site Reliability Engineer and Kubernetes specialist in São Paulo, Brazil."
+location = "São Paulo, Brazil"
+github = "https://github.com/pagottoo"
+linkedin = "https://www.linkedin.com/in/thiago-pagotto"

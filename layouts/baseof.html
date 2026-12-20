@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }} — {{ site.Params.role }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ .Description | default site.Params.description }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:title" content="{{ .Title }}">
+<meta property="og:description" content="{{ .Description | default site.Params.description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body>
+{{ $home := "/" | relURL }}
+<header class="top">
+  <a class="brand" href="{{ $home }}">thiagopagotto<span>.com.br</span></a>
+  <nav aria-label="Main">
+    <a href="{{ $home }}#about">About</a>
+    <a href="{{ $home }}#projects">Projects</a>
+    {{ if where site.RegularPages "Section" "posts" }}<a href="{{ "posts/" | relURL }}">Writing</a>{{ end }}
+    <a href="{{ $home }}#contact">Contact</a>
+  </nav>
+</header>
+<main>
+{{ block "main" . }}{{ end }}
+</main>
+<footer>© {{ now.Year }} {{ site.Title }} · built with Hugo</footer>
+</body>
+</html>

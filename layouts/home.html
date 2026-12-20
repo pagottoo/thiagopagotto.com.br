@@ -1,0 +1,49 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="eyebrow"><span class="dot"></span>{{ site.Params.location }}</p>
+  <h1>{{ site.Title }}</h1>
+  <p class="role">{{ site.Params.role }}</p>
+  <p class="tagline">{{ site.Params.tagline }}</p>
+  <p class="links">
+    <a class="button" href="{{ site.Params.github }}">GitHub</a>
+    <a class="button" href="{{ site.Params.linkedin }}">LinkedIn</a>
+  </p>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <div class="prose">{{ .Content }}</div>
+  <dl class="facts">
+    {{ range hugo.Data.now }}<div><dt>{{ .label }}</dt><dd>{{ .text }}</dd></div>
+    {{ end }}
+  </dl>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    {{ range hugo.Data.projects }}
+    <a class="card {{ .color }}" href="{{ .url }}">
+      <span class="kicker">{{ .kicker }}</span>
+      <h3>{{ .name }}</h3>
+      <p>{{ .text }}</p>
+      <span class="tag">{{ .tag }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ with where site.RegularPages "Section" "posts" }}
+<section id="writing">
+  <h2>Writing</h2>
+  {{ partial "posts.html" (first 5 .) }}
+  {{ if gt (len .) 5 }}<p><a href="{{ "posts/" | relURL }}">All posts →</a></p>{{ end }}
+</section>
+{{ end }}
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Open to conversations about Kubernetes, SRE and platform engineering.
+  Find me on <a href="{{ site.Params.linkedin }}">LinkedIn</a> or <a href="{{ site.Params.github }}">GitHub</a>.</p>
+</section>
+{{ end }}
